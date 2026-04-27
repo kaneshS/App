@@ -1,12 +1,15 @@
+import type {ValueOf} from 'type-fest';
+import type CONST from '@src/CONST';
+
 type ResendValidateCodeBaseParams = {
-    reasonCode: string;
+    reasonCode: ValueOf<typeof CONST.VALIDATE_CODE_REASON>;
 };
 
-type ResendValidateCodeForRevealCardDetailsParams = ResendValidateCodeBaseParams & {
-    reasonCode: 'reveal_card_details';
+type ResendValidateCodeForRevealCardDetailsParams = {
+    reasonCode: typeof CONST.VALIDATE_CODE_REASON.REVEAL_CARD_DETAILS;
     reasonCardID: number;
 };
 
-type ResendValidateCodeParams = ResendValidateCodeForRevealCardDetailsParams;
+type ResendValidateCodeParams = ResendValidateCodeBaseParams | ResendValidateCodeForRevealCardDetailsParams;
 
 export default ResendValidateCodeParams;

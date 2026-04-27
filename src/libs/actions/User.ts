@@ -129,8 +129,8 @@ function closeAccount(reason: string) {
 /**
  * Resend a validation link to a given login
  */
-function resendValidateCode(login: string) {
-    sessionResendValidateCode(login);
+function resendValidateCode(login: string, reasonParams: ResendValidateCodeParams) {
+    sessionResendValidateCode(reasonParams, login);
 }
 
 /**
